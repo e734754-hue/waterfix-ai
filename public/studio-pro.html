@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaterFix AI — Studio ULTRA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap');
+:root{--bg:#070c15;--panel:#101b2b;--line:#273952;--blue:#2585ff;--text:#f4f7ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{padding:17px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#0c1422}
+.logo{font-weight:900;font-size:21px}.logo span{color:#328cff}
+a{color:#a8cfff;text-decoration:none}
+main{max-width:1400px;margin:auto;padding:25px 16px}
+h1{font-size:30px;margin:5px 0}.sub{color:#93a6c1;margin-bottom:24px}
+.layout{display:grid;grid-template-columns:minmax(290px,390px) 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+h3{margin:0 0 14px}
+label{display:block;color:#b9c9df;font-size:12px;font-weight:800;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #344761;background:#091321;color:white;outline:none;font:inherit}
+input[type=color]{height:43px;padding:4px}
+input[type=range]{padding:0;accent-color:#328cff}
+input[type=file]{font-size:12px}
+textarea{min-height:115px;resize:vertical}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mode{padding:12px 4px;border-radius:9px;border:1px solid #344761;background:#0a1423;color:white;font-size:11px;font-weight:900}
+.mode.active{background:#1768c8;border-color:#55a4ff}
+.preview{display:flex;justify-content:center;align-items:center;min-height:400px;background:#080e19;border-radius:13px;padding:12px}
+canvas{width:100%;max-width:540px;height:auto;display:block;border-radius:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{cursor:pointer}
+.primary{background:linear-gradient(135deg,#2586ff,#584cff);color:white;border:0;padding:14px 18px;border-radius:10px;font-weight:900;flex:1}
+.secondary{background:#202e43;color:white;border:1px solid #40536c;padding:14px;border-radius:10px}
+small,.hint{color:#8499b5;display:block;margin-top:9px;font-size:11px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section{border-top:1px solid #26364d;margin-top:17px;padding-top:14px}.checkline{display:flex;align-items:center;gap:9px;line-height:1.5}.checkline input{width:auto;flex:0 0 auto;accent-color:#2585ff}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview{min-height:250px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">WATERFIX <span>AI</span> · STUDIO ULTRA</div>
+<a href="/">← Página inicial</a>
+</header>
+<main>
+<h1>Studio ULTRA ⚽</h1>
+<div class="sub">Crie pôsteres, cards e artes esportivas com acabamento profissional.</div>
+<div class="layout">
+<section class="panel">
+<h3>1. Tipo de arte</h3>
+<div class="modes">
+<button class="mode active" data-mode="poster">PÔSTER</button>
+<button class="mode" data-mode="card">CARD</button>
+<button class="mode" data-mode="lineup">ESCALAÇÃO</button>
+</div>
+
+<div class="section">
+<h3>2. Fotos e identidade</h3>
+<label>Foto do atleta</label>
+<input type="file" id="photo" accept="image/*">
+<label>Escudo do clube (opcional)</label>
+<input type="file" id="badge" accept="image/*">
+<label>Nome do atleta</label>
+<input id="name" value="SEU NOME">
+<label>Clube</label>
+<input id="club" value="SEU CLUBE">
+<div class="two">
+<div><label>Posição</label>
+<select id="position">
+<option>Zagueiro</option><option>Goleiro</option><option>Lateral</option><option>Volante</option><option>Meia</option><option>Ponta</option><option>Atacante</option>
+</select></div>
+<div><label>Número</label><input id="number" type="number" min="0" max="99" value="04"></div>
+</div>
+<label>Frase de destaque</label>
+<input id="phrase" value="FORÇA • RAÇA • FUTEBOL">
+<label>Informação adicional</label>
+<input id="extra" value="TEMPORADA 2026">
+</div>
+
+<div class="section">
+<h3>3. Estilo visual</h3>
+<label>Estilo</label>
+<select id="theme">
+<option value="cinematic">Cinematic — profissional</option>
+<option value="neon">Neon — moderno</option>
+<option value="clean">Clean — minimalista</option>
+<option value="matchday">Matchday — dia de jogo</option>
+</select>
+<div class="two">
+<div><label>Cor principal</label><input id="color" type="color" value="#147cff"></div>
+<div><label>Cor de fundo</label><input id="color2" type="color" value="#071426"></div>
+</div>
+<label>Brilho <span id="brightnessValue">100%</span></label>
+<input id="brightness" type="range" min="50" max="160" value="100">
+<label>Contraste <span id="contrastValue">100%</span></label>
+<input id="contrast" type="range" min="50" max="180" value="100">
+<label>Saturação <span id="saturationValue">100%</span></label>
+<input id="saturation" type="range" min="0" max="200" value="100">
+<label>Vinheta</label>
+<input id="vignette" type="range" min="0" max="100" value="35">
+</div>
+
+<div class="section">
+<h3>4. Escalação</h3>
+<label>Formação</label>
+<select id="formation">
+<option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option>
+</select>
+<label>Jogadores (um nome por linha)</label>
+<textarea id="roster">Goleiro
+Lateral direito
+Zagueiro 1
+Zagueiro 2
+Lateral esquerdo
+Volante 1
+Meia central
+Volante 2
+Ponta direita
+Atacante
+Ponta esquerda</textarea>
+<small>Os nomes são utilizados no modelo de escalação.</small>
+</div>
+
+<div class="actions">
+<button class="primary" id="download">BAIXAR PNG HD</button>
+<button class="secondary" id="reset">REINICIAR</button>
+</div>
+
+<div class="section">
+<h3>5. Inteligência Artificial</h3>
+<label>O que você quer criar ou modificar?</label>
+<textarea id="aiPrompt" rows="4">Transforme esta foto em uma fotografia esportiva cinematográfica, com iluminação profissional de estádio, atmosfera de jogo e acabamento de fotógrafo esportivo. Preserve minha identidade.</textarea>
+<label class="checkline">
+<input type="checkbox" id="aiPermission">
+Confirmo que tenho autorização para editar esta foto.
+</label>
+<div class="actions">
+<button class="primary" id="aiEdit">GERAR COM IA · 1 CRÉDITO</button>
+</div>
+<p id="aiStatus" class="hint" aria-live="polite">Selecione uma foto e descreva a edição.</p>
+<small>Cada geração consome 1 crédito. A IA pode alterar pequenos detalhes da foto; confira o resultado antes de publicar.</small>
+</div>
+
+<small>Exportação em 2160 × 2700 pixels. Utilize fotos e escudos que você tem autorização para usar.</small>
+</section>
+
+<section class="panel">
+<h3>Prévia da arte</h3>
+<div class="preview"><canvas id="art" width="1080" height="1350"></canvas></div>
+<div class="hint">A prévia acompanha suas alterações. A exportação é renderizada em resolução maior.</div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('art'),ctx=canvas.getContext('2d');
+let mode='poster',photo=null,badge=null,aiCurrentBlob=null;
+
+function loadImage(file,callback){
+ if(!file)return;
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{callback(img);draw();URL.revokeObjectURL(url)};
+ img.onerror=()=>{alert('Não foi possível abrir essa imagem.');URL.revokeObjectURL(url)};
+ img.src=url;
+}
+$('photo').onchange=e=>{aiCurrentBlob=null;loadImage(e.target.files[0],img=>photo=img)};
+$('badge').onchange=e=>loadImage(e.target.files[0],img=>badge=img);
+
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;
+ document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));
+ draw();
+});
+
+function fitImage(c,img,x,y,w,h,filter='none'){
+ if(!img)return false;
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale,sh=h/scale;
+ c.save();c.filter=filter;
+ c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
+ c.restore();return true;
+}
+function text(c,txt,x,y,size,color='#fff',align='left'){
+ c.save();
+ c.font=`900 ${size}px "Barlow Condensed",Impact,sans-serif`;
+ c.fillStyle=color;c.textAlign=align;c.shadowColor='#000';c.shadowBlur=12;
+ c.fillText(String(txt).toUpperCase().slice(0,65),x,y);
+ c.restore();
+}
+function background(c,w,h,color,color2,theme){
+ const g=c.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,color2);g.addColorStop(1,color);
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ if(theme!=='clean'){
+  c.save();c.globalAlpha=theme==='neon'?.16:.10;c.fillStyle='#fff';
+  for(let i=0;i<9;i++){
+   c.beginPath();c.moveTo(i*160,0);c.lineTo(i*160+350,h);
+   c.lineTo(i*160+260,h);c.lineTo(i*160-90,0);c.fill();
+  }
+  c.restore();
+ }
+ if(theme==='neon'){
+  c.save();c.strokeStyle=color;c.lineWidth=8;c.shadowColor=color;c.shadowBlur=35;
+  c.strokeRect(25,25,w-50,h-50);c.restore();
+ }
+}
+function photoFilter(){
+ return `brightness(${$('brightness').value}%) contrast(${$('contrast').value}%) saturate(${$('saturation').value}%)`;
+}
+function addVignette(c,w,h){
+ const amount=Number($('vignette').value)/100;
+ if(!amount)return;
+ const g=c.createRadialGradient(w/2,h/2,w*.15,w/2,h/2,w*.75);
+ g.addColorStop(0,'#00000000');g.addColorStop(1,`rgba(0,0,0,${amount*.85})`);
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+}
+function draw(scale=1,target=ctx){
+ const w=1080,h=1350,c=$('color').value,c2=$('color2').value,theme=$('theme').value;
+ target.save();target.setTransform(scale,0,0,scale,0,0);
+ target.clearRect(0,0,w,h);
+ background(target,w,h,c,c2,theme);
+ target.fillStyle=c;target.fillRect(0,0,w,15);
+ const name=$('name').value||'ATLETA';
+ const club=$('club').value||'CLUBE';
+ const num=$('number').value||'00';
+ const pos=$('position').value;
+ const phrase=$('phrase').value;
+ const extra=$('extra').value;
+ const filter=photoFilter();
+
+ if(mode==='poster'){
+  if(!fitImage(target,photo,0,130,1080,950,filter)){
+   target.fillStyle='#172b45';target.fillRect(0,130,1080,950);
+   text(target,'ADICIONE SUA FOTO',540,600,55,'#fff','center');
+  }
+  const shade=target.createLinearGradient(0,550,0,1250);
+  shade.addColorStop(0,'#07142600');shade.addColorStop(1,'#071426');
+  target.fillStyle=shade;target.fillRect(0,130,1080,1120);
+  text(target,club,65,90,38,'#d5e7ff');
+  if(badge)fitImage(target,badge,865,35,140,140);
+  text(target,num,65,970,155,'#fff');
+  text(target,name,65,1080,83);
+  text(target,pos,70,1140,36,'#9bcaff');
+  text(target,phrase,65,1240,35);
+  text(target,extra,65,1300,25,'#d4e4ff');
+ }else if(mode==='card'){
+  target.fillStyle='#ffffff10';target.fillRect(45,45,990,1260);
+  target.strokeStyle=c;target.lineWidth=12;target.strokeRect(45,45,990,1260);
+  if(!fitImage(target,photo,100,180,880,720,filter)){
+   target.fillStyle='#172b45';target.fillRect(100,180,880,720);
+   text(target,'FOTO DO ATLETA',540,550,50,'#fff','center');
+  }
+  target.fillStyle=c;target.fillRect(100,900,880,5);
+  if(badge)fitImage(target,badge,105,970,130,130);
+  text(target,num,950,1050,100,'#fff','right');
+  text(target,name,105,1160,85);
+  text(target,pos+' • '+club,110,1220,30,'#a9ceff');
+  text(target,phrase,110,1280,27);
+ }else{
+  text(target,'DIA DE JOGO',65,105,85);
+  text(target,club,65,165,40,'#c6ddff');
+  if(badge)fitImage(target,badge,820,55,170,170);
+  target.fillStyle='#ffffff12';target.fillRect(55,220,970,900);
+  text(target,'ESCALAÇÃO OFICIAL',540,290,65,'#fff','center');
+  text(target,extra||'NOSSO TIME',540,350,32,'#a8d0ff','center');
+  const names=$('roster').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,11);
+  const positions=[
+   [540,445],[190,590],[430,590],[650,590],[890,590],
+   [280,760],[540,760],[800,760],
+   [280,950],[540,950],[800,950]
+  ];
+  names.forEach((n,i)=>{
+   const [x,y]=positions[i];
+   target.fillStyle=c;target.beginPath();target.arc(x,y,43,0,Math.PI*2);target.fill();
+   text(target,String(i+1),x,y+14,38,'#fff','center');
+   text(target,n,x,y+75,23,'#fff','center');
+  });
+  text(target,'FORMAÇÃO '+$('formation').value,540,1080,35,'#fff','center');
+  text(target,'WATERFIX AI',540,1240,35,'#fff','center');
+ }
+ addVignette(target,w,h);
+ if(theme==='matchday'){
+  target.save();target.fillStyle=c;target.fillRect(0,0,1080,15);target.fillRect(0,1335,1080,15);target.restore();
+ }
+ target.restore();
+}
+
+$('aiEdit').onclick = async () => {
+  const originalFile = $('photo').files[0];
+
+  if (!originalFile && !aiCurrentBlob) {
+    $('aiStatus').textContent = 'Primeiro selecione uma foto do atleta.';
+    return;
+  }
+
+  if (!$('aiPermission').checked) {
+    $('aiStatus').textContent = 'Confirme a autorização para editar a foto.';
+    return;
+  }
+
+  const token = localStorage.getItem('waterfix_token');
+  if (!token) {
+    $('aiStatus').textContent = 'Entre na sua conta pela página inicial antes de usar a IA.';
+    return;
+  }
+
+  if (!confirm('Esta edição vai consumir 1 crédito. Deseja continuar?')) return;
+
+  const button = $('aiEdit');
+  const status = $('aiStatus');
+  button.disabled = true;
+  button.textContent = 'PROCESSANDO...';
+  status.textContent = 'A IA está trabalhando na sua imagem. Aguarde...';
+
+  try {
+    const form = new FormData();
+    const source = aiCurrentBlob || originalFile;
+
+    form.append(
+      'image',
+      source,
+      aiCurrentBlob ? 'waterfix-ai.png' : (originalFile.name || 'athlete.png')
+    );
+    form.append('permission', 'true');
+    form.append('prompt', $('aiPrompt').value);
+    form.append('theme', $('theme').value);
+
+    const response = await fetch('/api/studio-ai', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: form
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Erro ao editar a imagem.');
+    if (!data.image) throw new Error('A resposta não contém uma imagem.');
+
+    const blob = await (await fetch(data.image)).blob();
+    aiCurrentBlob = blob;
+
+    const img = new Image();
+    img.onload = () => {
+      photo = img;
+      draw();
+      status.textContent = 'Edição concluída! Créditos restantes: ' + data.credits;
+    };
+    img.onerror = () => {
+      status.textContent = 'A imagem foi gerada, mas não abriu na prévia. Atualize a página.';
+    };
+    img.src = data.image;
+
+  } catch (error) {
+    status.textContent = error.message || 'Não foi possível concluir a edição.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'GERAR COM IA · 1 CRÉDITO';
+  }
+};
+
+function updateLabels(){
+ ['brightness','contrast','saturation'].forEach(id=>$(id+'Value').textContent=$(id).value+'%');
+}
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+ if(el.type!=='file')el.addEventListener('input',()=>{updateLabels();draw()});
+});
+$('download').onclick=()=>{
+ const out=document.createElement('canvas');
+ out.width=2160;out.height=2700;
+ const c=out.getContext('2d');
+ draw(2,c);
+ const a=document.createElement('a');
+ a.download='waterfix-studio-ultra.png';
+ a.href=out.toDataURL('image/png');
+ a.click();
+};
+$('reset').onclick=()=>{
+ ['name','club','number','phrase','extra'].forEach(id=>$(id).value='');
+ $('name').value='SEU NOME';$('club').value='SEU CLUBE';
+ $('number').value='04';$('phrase').value='FORÇA • RAÇA • FUTEBOL';
+ $('extra').value='TEMPORADA 2026';
+ $('photo').value='';$('badge').value='';
+ $('brightness').value=100;$('contrast').value=100;
+ $('saturation').value=100;$('vignette').value=35;
+ $('theme').value='cinematic';$('formation').value='4-3-3';
+ photo=null;badge=null;aiCurrentBlob=null;updateLabels();draw();
+};
+updateLabels();draw();
+</script>
+</body>
+</html>

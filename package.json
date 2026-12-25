@@ -1,0 +1,24 @@
+{
+  "name": "waterfix-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor de imagens com IA para remover marcas d'água próprias ou autorizadas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

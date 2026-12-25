@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterFix AI — Pagamentos</title>
+<style>
+:root{color-scheme:dark;--bg:#080b13;--panel:#111827;--line:#263248;--text:#f4f7ff;--muted:#9ba9bd;--cyan:#65e5d7;--purple:#9a83ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#17243a,#080b13 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--cyan)}
+main{width:min(1050px,92%);margin:35px auto}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+.subtitle{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:17px;margin:25px 0}
+.card{background:rgba(17,24,39,.95);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{margin-top:0}
+.price{font-size:32px;font-weight:900;margin:12px 0;color:var(--cyan)}
+button{border:0;border-radius:10px;padding:13px 17px;background:linear-gradient(100deg,#65e5d7,#8d9dff);color:#071019;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+button.secondary{background:#202d43;color:white;border:1px solid #34445e}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:13px;margin:8px 0 13px;background:#080e19;border:1px solid #34445e;border-radius:9px;color:white}
+label{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.notice{padding:14px;border-radius:11px;background:#172b35;border:1px solid #285b5b;margin:15px 0;line-height:1.6;overflow-wrap:anywhere}
+.error{background:#351d27;border-color:#71374a}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.order{border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0;background:#0b1220}
+.order strong{color:var(--cyan)}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">WATERFIX <span>AI</span></div>
+ <span class="muted">Central de pagamentos</span>
+</header>
+<main>
+ <h1>Seus créditos, sem complicação.</h1>
+ <p class="subtitle">Escolha seu pacote, faça o Pix e envie o comprovante para análise.</p>
+
+ <section class="card" id="authBox">
+  <h2>Entrar na sua conta</h2>
+  <label>E-mail</label>
+  <input id="email" type="email" autocomplete="email" placeholder="seu@email.com">
+  <label>Senha</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+  <div class="row">
+   <button onclick="login()">Entrar</button>
+   <button class="secondary" onclick="register()">Criar conta</button>
+  </div>
+  <p class="muted">Use a mesma conta do WaterFix AI.</p>
+ </section>
+
+ <section id="client" class="hidden">
+  <div class="notice" id="welcome"></div>
+  <h2>Escolha seu pacote</h2>
+  <div class="grid">
+   <article class="card">
+    <h2>Starter</h2>
+    <div class="price">R$ 6,90</div>
+    <p>5 créditos para suas edições.</p>
+    <button onclick="buy('starter')">Comprar Starter</button>
+   </article>
+   <article class="card">
+    <h2>Pro</h2>
+    <div class="price">R$ 14,90</div>
+    <p>20 créditos para suas edições.</p>
+    <button onclick="buy('pro')">Comprar Pro</button>
+   </article>
+   <article class="card">
+    <h2>Premium</h2>
+    <div class="price">R$ 29,90</div>
+    <p>50 créditos para suas edições.</p>
+    <button onclick="buy('premium')">Comprar Premium</button>
+   </article>
+  </div>
+
+  <section id="pixBox" class="card hidden">
+   <h2>Pagamento Pix</h2>
+   <div class="notice" id="pixDetails"></div>
+   <button class="secondary" onclick="copyPix()">Copiar chave Pix</button>
+   <hr>
+   <h3>Enviar comprovante</h3>
+   <p class="muted">Envie uma imagem PNG, JPG ou WEBP de até 12 MB.</p>
+   <input id="receipt" type="file" accept="image/png,image/jpeg,image/webp">
+   <button onclick="sendReceipt()">Enviar comprovante</button>
+   <p id="receiptStatus" class="muted"></p>
+  </section>
+  <button class="secondary" onclick="logout()">Sair da conta</button>
+ </section>
+
+ <hr>
+ <section class="card">
+  <h2>Área administrativa</h2>
+  <p class="muted">Acesso restrito ao administrador do WaterFix AI.</p>
+  <div id="adminLogin">
+   <label>Senha administrativa</label>
+   <input id="adminPassword" type="password" placeholder="Senha do administrador">
+   <button onclick="adminLogin()">Entrar no painel</button>
+  </div>
+  <div id="adminPanel" class="hidden">
+   <button onclick="loadPayments()">Atualizar pagamentos</button>
+   <div id="paymentsList"></div>
+   <button class="secondary" onclick="adminLogout()">Sair do painel</button>
+  </div>
+ </section>
+ <div id="message" class="notice hidden"></div>
+</main>
+<footer>WaterFix AI · Confirme o recebimento real antes de aprovar qualquer pagamento.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('waterfix_token') || '';
+let adminToken = '';
+let currentOrder = null;
+let currentPix = '';
+
+function message(text, error=false){
+ $('message').textContent=text;
+ $('message').classList.remove('hidden','error');
+ if(error) $('message').classList.add('error');
+}
+async function api(url, options={}, admin=false){
+ const t=admin?adminToken:token;
+ const headers={...(options.headers||{})};
+ if(t) headers.Authorization='Bearer '+t;
+ const response=await fetch(url,{...options,headers});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.error||'Erro na solicitação.');
+ return data;
+}
+function showClient(user){
+ $('authBox').classList.add('hidden');
+ $('client').classList.remove('hidden');
+ $('welcome').textContent=`Olá, ${user.name}! Você tem ${user.credits} créditos.`;
+}
+async function login(){
+ try{
+  const data=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('password').value})});
+  token=data.token;localStorage.setItem('waterfix_token',token);
+  showClient(data.user);message('Login realizado!');
+ }catch(e){message(e.message,true)}
+}
+async function register(){
+ try{
+  const name=prompt('Qual é seu nome?');
+  if(!name)return;
+  const data=await api('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email:$('email').value,password:$('password').value})});
+  token=data.token;localStorage.setItem('waterfix_token',token);
+  showClient(data.user);message('Conta criada com sucesso!');
+ }catch(e){message(e.message,true)}
+}
+async function restore(){
+ if(!token)return;
+ try{
+  const user=await api('/api/me');
+  showClient(user);
+ }catch{
+  token='';localStorage.removeItem('waterfix_token');
+ }
+}
+async function buy(packageId){
+ try{
+  const data=await api('/api/manual-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({packageId})});
+  currentOrder=data.orderId;currentPix=data.pixKey||'';
+  $('pixBox').classList.remove('hidden');
+  $('pixDetails').textContent=`Pedido: ${data.orderId}\nPacote: ${data.title}\nValor: R$ ${Number(data.amount).toFixed(2).replace('.',',')}\nChave Pix: ${data.pixKey}\nTitular: ${data.pixName}\nCidade: ${data.pixCity}\n\nApós pagar, envie o comprovante abaixo.`;
+  $('receiptStatus').textContent='Aguardando envio do comprovante.';
+  $('pixBox').scrollIntoView({behavior:'smooth'});
+ }catch(e){message(e.message,true)}
+}
+async function copyPix(){
+ if(!currentPix)return message('Chave Pix não disponível.',true);
+ try{await navigator.clipboard.writeText(currentPix);message('Chave Pix copiada!')}
+ catch{message('Não foi possível copiar automaticamente. Selecione a chave exibida.',true)}
+}
+async function sendReceipt(){
+ if(!currentOrder)return message('Escolha um pacote primeiro.',true);
+ const file=$('receipt').files[0];
+ if(!file)return message('Selecione a imagem do comprovante.',true);
+ if(file.size>12*1024*1024)return message('O arquivo ultrapassa 12 MB.',true);
+ const form=new FormData();form.append('receipt',file);
+ try{
+  const result=await api('/api/manual-payment/'+encodeURIComponent(currentOrder)+'/receipt',{method:'POST',body:form});
+  $('receiptStatus').textContent=result.message||'Comprovante enviado para análise.';
+  message('Comprovante enviado. Aguarde a conferência do administrador.');
+ }catch(e){message(e.message,true)}
+}
+async function adminLogin(){
+ try{
+  const data=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('adminPassword').value})});
+  const result=await data.json();
+  if(!data.ok)throw new Error(result.error||'Falha no login.');
+  adminToken=result.token;
+  $('adminLogin').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+  await loadPayments();
+ }catch(e){message(e.message,true)}
+}
+async function loadPayments(){
+ try{
+  const data=await api('/api/admin/payments',{},true);
+  const list=$('paymentsList');list.replaceChildren();
+  if(!data.payments?.length){list.textContent='Nenhum pagamento pendente.';return}
+  data.payments.forEach(p=>{
+   const box=document.createElement('div');box.className='order';
+   const title=document.createElement('strong');title.textContent=p.name+' — R$ '+Number(p.amount).toFixed(2).replace('.',',');
+   const info=document.createElement('p');info.textContent=`E-mail: ${p.email} | Créditos: ${p.credits} | Comprovante: ${p.hasReceipt?'Enviado':'Ainda não enviado'}`;
+   box.append(title,info);
+   if(p.hasReceipt){
+    const view=document.createElement('button');view.className='secondary';view.textContent='Ver comprovante';
+    view.onclick=()=>viewReceipt(p.key);
+    const approve=document.createElement('button');approve.textContent='Aprovar pagamento';
+    approve.onclick=()=>approvePayment(p.key,approve);
+    box.append(view,approve);
+   }
+   list.append(box);
+  });
+ }catch(e){message(e.message,true)}
+}
+async function viewReceipt(key){
+ try{
+  const response=await fetch('/api/admin/payments/'+encodeURIComponent(key)+'/receipt',{headers:{Authorization:'Bearer '+adminToken}});
+  if(!response.ok)throw new Error('Não foi possível abrir o comprovante.');
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+  window.open(url,'_blank');
+ }catch(e){message(e.message,true)}
+}
+async function approvePayment(key,button){
+ if(!confirm('Você conferiu o recebimento real na conta Pix e confirmou valor e titular?'))return;
+ button.disabled=true;
+ try{
+  await api('/api/admin/payments/'+encodeURIComponent(key)+'/approve',{method:'POST'},true);
+  message('Pagamento aprovado e créditos liberados.');
+  await loadPayments();
+ }catch(e){message(e.message,true);button.disabled=false}
+}
+function logout(){
+ token='';localStorage.removeItem('waterfix_token');
+ $('client').classList.add('hidden');$('authBox').classList.remove('hidden');
+ $('pixBox').classList.add('hidden');message('Você saiu da conta.');
+}
+function adminLogout(){
+ adminToken='';$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden');
+ $('adminPassword').value='';
+}
+restore();
+</script>
+</body>
+</html>

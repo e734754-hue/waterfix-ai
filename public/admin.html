@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaterFix AI — Administração</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b12;color:#f5f7ff;font-family:Arial,sans-serif;padding:24px}
+main{max-width:850px;margin:35px auto}h1{color:#66e6db}
+.panel{background:#151b2a;border:1px solid #30394b;border-radius:16px;padding:22px;margin:18px 0}
+input,button{padding:13px;border-radius:9px;border:1px solid #394257;font-size:15px}
+input{background:#090b12;color:white;width:100%;margin:12px 0}
+button{background:#66e6db;color:#071313;font-weight:bold;border:0;cursor:pointer}
+.item{border-bottom:1px solid #394257;padding:16px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{color:#aab3c5}.hidden{display:none}.error{color:#ff8989}
+</style>
+</head>
+<body>
+<main>
+<h1>WATERFIX AI</h1>
+<p>Painel administrativo</p>
+<section class="panel" id="login">
+<h3>Acesso administrativo</h3>
+<form id="loginForm">
+<input id="password" type="password" placeholder="Senha de administrador" required>
+<button>Entrar</button>
+</form>
+<p class="error" id="error"></p>
+</section>
+<section class="panel hidden" id="dashboard">
+<h2>Pagamentos pendentes</h2>
+<div id="payments">Carregando...</div>
+<button id="refresh">Atualizar lista</button>
+<button id="logout" style="background:#30394b;color:white;margin-left:8px">Sair</button>
+</section>
+</main>
+<script>
+let token=sessionStorage.getItem('waterfix_admin_token')||'';
+const login=document.getElementById('login');
+const dashboard=document.getElementById('dashboard');
+const error=document.getElementById('error');
+async function api(url,options={}){
+ const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,...options.headers}});
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.error||'Erro');
+ return d;
+}
+async function load(){
+ try{
+  const d=await api('/api/admin/payments');
+  const root=document.getElementById('payments');
+  root.replaceChildren();
+  if(!d.payments.length){root.textContent='Nenhum pagamento pendente.';return}
+  d.payments.forEach(p=>{
+   const item=document.createElement('div');item.className='item';
+   const info=document.createElement('div');
+   const title=document.createElement('strong');title.textContent=p.name+' — R$ '+Number(p.amount).toFixed(2).replace('.',',');
+   const detail=document.createElement('small');detail.textContent=p.email+' | '+p.credits+' créditos';
+   info.append(title,document.createElement('br'),detail);
+   const btn=document.createElement('button');btn.textContent='Aprovar pagamento';
+   btn.onclick=async()=>{
+    if(!confirm('Você confirmou que o dinheiro caiu na sua conta?'))return;
+    try{await api('/api/admin/payments/'+encodeURIComponent(p.key)+'/approve',{method:'POST',body:'{}'});await load()}
+    catch(e){alert(e.message)}
+   };
+   item.append(info,btn);root.append(item);
+  });
+ }catch(e){document.getElementById('payments').textContent=e.message}
+}
+document.getElementById('loginForm').onsubmit=async e=>{
+ e.preventDefault();error.textContent='';
+ try{
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password').value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error);
+  token=d.token;sessionStorage.setItem('waterfix_admin_token',token);
+  login.classList.add('hidden');dashboard.classList.remove('hidden');load();
+ }catch(e){error.textContent=e.message}
+};
+document.getElementById('refresh').onclick=load;
+document.getElementById('logout').onclick=()=>{
+ sessionStorage.removeItem('waterfix_admin_token');token='';
+ dashboard.classList.add('hidden');login.classList.remove('hidden');
+};
+if(token){login.classList.add('hidden');dashboard.classList.remove('hidden');load()}
+</script>
+</body>
+</html>

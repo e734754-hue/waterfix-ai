@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12"><meta name="description" content="WaterFix AI — edição inteligente de imagens com autorização.">
+  <title>WaterFix AI — Seu estúdio inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home"><span class="brand-mark">W</span><span>waterfix<span class="brand-ai">.ai</span></span></a>
+    <nav><a href="#como-funciona">Como funciona</a><a href="#precos">Preços</a></nav>
+    <div class="nav-actions"><span id="creditPill" class="credit-pill hidden">✦ <b id="creditCount">0</b> créditos</span><button id="loginOpen" class="btn btn-ghost">Entrar</button><button id="signupOpen" class="btn btn-small btn-primary">Criar conta <span>↗</span></button><button id="logoutBtn" class="btn btn-ghost hidden">Sair</button></div>
+  </header>
+
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> EDIÇÃO INTELIGENTE DE IMAGENS</div>
+        <h1>Deixe sua imagem<br><span class="gradient-text">do seu jeito.</span></h1>
+        <p class="hero-sub">Envie sua imagem e deixe a IA analisar e editar automaticamente as marcas d’água próprias ou autorizadas.</p>
+        <div class="hero-buttons"><a class="btn btn-primary btn-large" href="#editor">Começar a editar <span>↗</span></a><a class="text-link" href="#como-funciona">Entenda como funciona <span>↓</span></a></div>
+        <div class="trust-row"><span>✦ IA para edição</span><span>◈ Análise automática</span><span>⌁ Seus arquivos</span></div>
+      </div>
+      <div class="hero-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="preview-card"><div class="preview-top"><span><i></i> WORKSPACE / 001</span><span class="live-tag">AI READY</span></div><div class="preview-photo"><div class="mountain m1"></div><div class="mountain m2"></div><div class="sun"></div><div class="scan-line"></div><div class="scan-label">RECONSTRUINDO ÁREA</div></div><div class="preview-bottom"><div><small>RESULTADO</small><strong>Imagem aprimorada</strong></div><span class="sparkle">✳</span></div></div><div class="float-chip chip-top">✦ <b>IA criativa</b></div><div class="float-chip chip-bottom"><span class="check">✓</span> Edição sob seu controle</div></div>
+    </section>
+
+    <section id="editor" class="editor-section">
+      <div class="section-heading"><div><div class="eyebrow">01 / SEU ESPAÇO DE EDIÇÃO</div><h2>Vamos trabalhar na sua foto?</h2><p>Envie sua imagem. A IA identifica e processa automaticamente a marca d’água autorizada.</p></div><div class="secure-note">⌑ <span>Processamento protegido</span></div></div>
+      <div class="editor-card">
+        <div class="editor-main">
+          <div id="dropzone" class="dropzone"><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="upload-icon">↑</div><h3>Arraste sua imagem até aqui</h3><p>ou <button id="chooseFile" class="inline-link">escolha um arquivo</button> no seu dispositivo</p><small>PNG, JPG ou WEBP · até 12 MB</small></div>
+          <div id="workspace" class="workspace hidden"><div class="canvas-toolbar"><div><b id="fileName">sua-imagem.jpg</b><small id="imageDimensions">Imagem carregada</small></div><button id="changeImage" class="text-link">Trocar imagem ↗</button></div><div class="auto-preview"><img id="originalPreview" alt="Prévia da imagem enviada"><div class="auto-scan"><span>✦</span> A IA vai analisar a imagem automaticamente</div></div><div class="canvas-footer"><span><i class="legend-dot"></i> Imagem original</span><span>Sem pincel ou seleção manual</span></div></div>
+        </div>
+        <aside class="editor-side"><div class="step-number">PASSO 01 <span>•</span> CONFIGURAÇÃO</div><h3>Prepare sua edição</h3><p class="side-copy">Envie a imagem e deixe a IA identificar automaticamente a marca d’água que você tem autorização para remover.</p><div class="side-divider"></div><div class="setting-row"><span class="setting-icon">⌕</span><div><b>Análise automática</b><small>A IA procura a marca d’água na imagem.</small></div></div><div class="setting-row"><span class="setting-icon">✦</span><div><b>Reconstrução inteligente</b><small>A IA tenta preservar o restante da foto.</small></div></div><div class="side-divider"></div><label class="permission"><input type="checkbox" id="permissionCheck"><span>Confirmo que sou titular da imagem ou tenho autorização para editar a área selecionada.</span></label><button id="processBtn" class="btn btn-primary btn-process" disabled>Remover marca d’água automaticamente <span>✦</span></button><div class="cost-note">Custa <b>1 crédito</b> por processamento</div><div id="editorMessage" class="message" role="status"></div><div id="resultBox" class="result-box hidden"><div class="result-title">✓ Resultado pronto</div><img id="resultImage" alt="Imagem editada"><a id="downloadBtn" class="btn btn-outline" download="waterfix-resultado.png">Baixar imagem ↓</a></div></aside>
+      </div>
+      <p class="usage-note">Use apenas em imagens próprias ou quando tiver autorização do titular. Não use para remover assinaturas, créditos ou avisos de direitos de terceiros sem permissão.</p>
+    </section>
+
+    <section id="como-funciona" class="how-section"><div class="eyebrow">02 / SIMPLES ASSIM</div><h2>Seu fluxo. <span class="gradient-text">Três passos.</span></h2><div class="steps-grid"><article class="step-card"><span class="step-index">01</span><div class="step-icon">▧</div><h3>Envie a imagem</h3><p>Escolha uma foto do seu dispositivo. Você mantém o controle do arquivo.</p></article><article class="step-card"><span class="step-index">02</span><div class="step-icon">⌁</div><h3>Deixe a IA analisar</h3><p>A ferramenta procura automaticamente as marcas d’água autorizadas.</p></article><article class="step-card"><span class="step-index">03</span><div class="step-icon">✦</div><h3>Receba o resultado</h3><p>A IA tenta reconstruir a região. Confira e baixe sua imagem final.</p></article></div></section>
+
+    <section id="precos" class="pricing-section"><div class="eyebrow">03 / CRÉDITOS</div><h2>Edite no seu ritmo.</h2><p class="pricing-sub">Créditos para usar quando precisar. Você ganha 1 crédito ao criar sua conta.</p><div class="pricing-grid"><article class="price-card"><div class="price-name">STARTER</div><div class="price-number">R$ 6,90</div><p>Para testar e começar.</p><div class="credit-amount">5 <span>créditos</span></div><ul><li>5 processamentos com IA</li><li>Download do resultado</li><li>Sem mensalidade</li></ul><button class="btn btn-outline buy-btn" data-package="starter">Escolher pacote</button></article><article class="price-card featured"><div class="popular-label">MAIS ESCOLHIDO</div><div class="price-name">PRO</div><div class="price-number">R$ 14,90</div><p>Mais edições por menos.</p><div class="credit-amount">20 <span>créditos</span></div><ul><li>20 processamentos com IA</li><li>Download do resultado</li><li>Sem mensalidade</li></ul><button class="btn btn-primary buy-btn" data-package="pro">Quero o Pro <span>↗</span></button></article><article class="price-card"><div class="price-name">PREMIUM</div><div class="price-number">R$ 29,90</div><p>Para quem quer editar mais.</p><div class="credit-amount">50 <span>créditos</span></div><ul><li>50 processamentos com IA</li><li>Download do resultado</li><li>Sem mensalidade</li></ul><button class="btn btn-outline buy-btn" data-package="premium">Quero o Premium</button></article></div><div class="payment-foot">Pagamento seguro via Mercado Pago quando configurado. Os créditos são liberados após a confirmação do pagamento.</div></section>
+
+    <section class="final-cta"><div><div class="eyebrow">WATERFIX AI / STUDIO</div><h2>Sua próxima edição<br>começa aqui.</h2></div><a class="btn btn-primary btn-large" href="#editor">Abrir editor ↗</a></section>
+  </main>
+  
+<section id="christmasCampaign" class="wrap christmas-campaign">
+  <div class="christmas-card">
+    <div class="christmas-decoration">🎄 ✨ 🎁 ✨ 🎄</div>
+    <span class="christmas-label">PROMOÇÃO ESPECIAL • SÓ HOJE</span>
+    <h2>Feliz Natal!</h2>
+    <p class="christmas-lead">Natal é tempo de compartilhar. Convide dois amigos para conhecer o WaterFix AI e ganhe <strong>1 crédito grátis</strong> para editar suas imagens.</p>
+    <div class="christmas-reward"><span>🎁</span><div><strong>+1 CRÉDITO GRÁTIS</strong><small>Depois de 2 novos cadastros pelo seu convite.</small></div></div>
+    <div id="christmasLoggedOut" class="christmas-logged-out">
+      <p>Entre ou crie sua conta para gerar seu link exclusivo de convite.</p>
+      <button type="button" id="christmasSignup" class="christmas-button">Participar da promoção</button>
+    </div>
+    <div id="christmasLoggedIn" class="christmas-logged-in hidden">
+      <label for="christmasLink">SEU LINK EXCLUSIVO</label>
+      <div class="christmas-link-row"><input id="christmasLink" readonly value=""><button type="button" id="christmasCopy">Copiar link</button></div>
+      <p id="christmasProgress">Carregando seus convites...</p>
+      <div class="christmas-progress"><span id="christmasProgressBar"></span></div>
+      <button type="button" id="christmasRedeem" class="christmas-button" disabled>Resgatar meu crédito</button>
+      <p id="christmasMessage" class="christmas-message" aria-live="polite"></p>
+    </div>
+    <p class="christmas-deadline">Válido até 25/12/2026, às 23h59 (horário de Brasília).</p>
+  </div>
+</section>
+
+<footer class="wrap footer"><a class="brand" href="#home"><span class="brand-mark">W</span><span>waterfix<span class="brand-ai">.ai</span></span></a><span>© 2026 WaterFix AI. Feito para editar com responsabilidade.</span><a href="mailto:suporte@waterfix.ai">Suporte</a></footer>
+
+  <div id="authModal" class="modal hidden"><div class="modal-backdrop" data-close="1"></div><div class="modal-card"><button class="modal-close" data-close="1">×</button><div class="brand modal-brand"><span class="brand-mark">W</span><span>waterfix<span class="brand-ai">.ai</span></span></div>
+<div class="waterfix-christmas-login">
+  <div class="wcl-lights">✦ ✧ ✦ ✧ ✦</div>
+  <div class="wcl-gift">🎄 🎁</div>
+  <div class="wcl-kicker">EDIÇÃO ESPECIAL DE NATAL</div>
+  <div class="wcl-title">Feliz Natal!</div>
+  <p>Seu próximo presente pode ser uma imagem incrível.</p>
+  <div class="wcl-offer">🎁 Convide 2 amigos e ganhe <strong>+1 crédito grátis</strong></div>
+  <small>Uma celebração especial WaterFix AI · Só hoje</small>
+</div>
+<div class="eyebrow" id="authEyebrow">BEM-VINDO DE VOLTA</div><h2 id="authTitle">Entre na sua conta</h2><p id="authDesc">Acesse seus créditos e continue editando.</p><form id="authForm"><div id="nameField" class="form-field hidden"><label>Seu nome</label><input name="name" placeholder="Como podemos te chamar?"></div><div class="form-field"><label>E-mail</label><input name="email" type="email" placeholder="voce@email.com" required></div><div class="form-field"><label>Senha</label><input name="password" type="password" minlength="8" placeholder="Mínimo de 8 caracteres" required></div><button class="btn btn-primary btn-full" id="authSubmit">Entrar ↗</button></form><div id="authMessage" class="message"></div><p class="switch-auth"><span id="switchText">Ainda não tem conta?</span> <button id="switchAuth" class="inline-link">Criar conta</button></p></div></div>
+  <script src="/app.js"></script>
+
+<style>
+#waterfix-studio-pro-link{position:fixed;right:18px;bottom:18px;z-index:9999;background:linear-gradient(135deg,#1685ff,#604cff);color:white;padding:15px 20px;border-radius:14px;font:900 13px Arial;text-decoration:none;box-shadow:0 8px 30px #167aff55}
+</style>
+<a id="waterfix-studio-pro-link" href="/studio-pro.html">⚽ ABRIR STUDIO PRO</a>
+</body></html>
